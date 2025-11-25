@@ -1,23 +1,41 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { initialEvents } from "./data";
+import EventList from "./components/EventList";
+import EventForm from "./components/EventForm";
+import "./App.css";
 
 function App() {
+  const [events, setEvents] = useState(initialEvents);
+  const [editEvent, setEditEvent] = useState(null);
+
+  const addEvent = (event) => {
+    setEvents([...events, { ...event, id: Date.now() }]);
+  };
+
+  const deleteEvent = (id) => {
+    setEvents(events.filter((e) => e.id !== id));
+  };
+
+  const updateEvent = (updated) => {
+    setEvents(events.map((e) => (e.id === updated.id ? updated : e)));
+    setEditEvent(null);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <h1>Event Ticketing System</h1>
+
+      <EventForm 
+        addEvent={addEvent}
+        updateEvent={updateEvent}
+        editEvent={editEvent}
+      />
+
+      <EventList 
+        events={events} 
+        deleteEvent={deleteEvent} 
+        setEditEvent={setEditEvent}
+      />
     </div>
   );
 }
